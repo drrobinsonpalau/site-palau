@@ -1,1 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atendimento médico na menopausa | Dr. Robinson Palau</title>
+<meta name="description" content="Consulta médica individual para mulheres na perimenopausa e na menopausa: calores, sono, humor, libido, peso e saúde óssea. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#1d2430">
+<link rel="preload" as="image" href="media/hero.jpg" media="(min-aspect-ratio: 3/4)">
+<link rel="preload" as="image" href="media/hero-m.jpg" media="(max-aspect-ratio: 3/4)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scroll-video.css">
+<style>
+  /* =====================================================================
+     EDITE AQUI: nome, CRM, RQE, WhatsApp e cidade aparecem marcados com
+     [EDITAR] no HTML abaixo. O número do WhatsApp fica em WHATSAPP (no fim).
+     ===================================================================== */
+  :root {
+    --ink: #1d2430;
+    --ink-2: #4a5160;
+    --sand: #f7efe7;
+    --sand-2: #efe2d4;
+    --coral: #e2725b;
+    --coral-dark: #c4553f;
+    --gold: #f2b880;
+    --white: #fffaf5;
+    --radius: 18px;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--sand); line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
 
+  /* ---------- navegação ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+    padding: max(14px, env(safe-area-inset-top)) clamp(18px, 4vw, 48px) 14px; color: var(--white);
+    transition: background .4s, color .4s, box-shadow .4s;
+  }
+  .nav.is-solid { background: rgba(247, 239, 231, .94); color: var(--ink); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(29,36,48,.08); }
+  .brand { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; letter-spacing: .01em; }
+  .brand small { display: block; font-family: var(--sans); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .55em; padding: .95em 1.6em; border-radius: 999px; border: 0;
+    background: var(--coral); color: #fff; font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    box-shadow: 0 10px 30px -10px rgba(196, 85, 63, .7); transition: background .2s, transform .2s;
+  }
+  .btn:hover { background: var(--coral-dark); transform: translateY(-1px); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn svg { width: 1.15em; height: 1.15em; }
+  .btn-sm { padding: .7em 1.15em; font-size: .9rem; }
+  .btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+  /* ---------- vídeo no scroll ---------- */
+  .sv { background: var(--ink); color: var(--white); }
+  .sv-sticky { display: grid; place-items: end start; padding: 0 clamp(22px, 6vw, 96px) clamp(64px, 12vh, 140px); }
+  .sv-sticky::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(18,22,30,.88) 0%, rgba(18,22,30,.55) 34%, rgba(18,22,30,0) 62%),
+      linear-gradient(to bottom, rgba(18,22,30,.45), rgba(18,22,30,0) 22%);
+  }
+  .sv-step { grid-area: 1 / 1; max-width: 640px; transform: translateY(18px); }
+  .sv-step.is-active { transform: none; }
+  .eyebrow { display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+  .sv h1, .sv h2 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0 0 1rem; letter-spacing: -.01em; }
+  .sv h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); }
+  .sv h2 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); }
+  .sv h1 em, .sv h2 em { font-style: italic; color: var(--gold); }
+  .sv p { font-size: clamp(1.02rem, 1.6vw, 1.22rem); margin: 0 0 1.4rem; color: rgba(255,250,245,.9); max-width: 34em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+  .chips li { padding: .42em .9em; border-radius: 999px; background: rgba(255,250,245,.14); border: 1px solid rgba(255,250,245,.22); font-size: .92rem; backdrop-filter: blur(6px); }
+  .scroll-hint { display: inline-flex; align-items: center; gap: .6rem; font-size: .85rem; opacity: .8; }
+  .scroll-hint i { width: 1px; height: 34px; background: currentColor; animation: hint 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes hint { 0%,100% { transform: scaleY(.3); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+  .sv-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--coral); z-index: 2; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+
+  /* ---------- seções ---------- */
+  section.block { padding: clamp(72px, 11vw, 140px) clamp(22px, 6vw, 96px); }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .block h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; margin: 0 0 1rem; letter-spacing: -.01em; }
+  .block h2 em { font-style: italic; color: var(--coral-dark); }
+  .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 40em; margin: 0 0 2.6rem; }
+  .eyebrow.dark { color: var(--coral-dark); }
+
+  .symptoms { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .symptoms li { background: var(--white); border-radius: var(--radius); padding: 22px 22px 20px; box-shadow: 0 1px 0 rgba(29,36,48,.05); }
+  .symptoms b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin-bottom: .25rem; }
+  .symptoms span { color: var(--ink-2); font-size: .97rem; }
+  .note { margin-top: 2rem; padding: 18px 22px; border-left: 3px solid var(--coral); background: var(--sand-2); border-radius: 0 12px 12px 0; color: var(--ink-2); }
+
+  .alt { background: var(--white); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; padding-top: 20px; border-top: 1px solid rgba(29,36,48,.15); }
+  .steps li::before { content: "0" counter(s); display: block; font-family: var(--serif); font-size: 2.6rem; color: var(--coral); line-height: 1; margin-bottom: .8rem; }
+  .steps h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 0 0 .4rem; }
+  .steps p { margin: 0; color: var(--ink-2); }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .portrait {
+    aspect-ratio: 4 / 5; border-radius: 28px; background:
+      linear-gradient(160deg, rgba(242,184,128,.55), rgba(226,114,91,.55)), url("media/hero.jpg") center / cover;
+    display: grid; place-items: end start; padding: 22px; color: #fff; font-size: .85rem;
+  }
+  .portrait span { background: rgba(29,36,48,.55); padding: .4em .8em; border-radius: 8px; }
+  .creds { margin: 1.4rem 0 2rem; padding: 0; list-style: none; display: grid; gap: .55rem; }
+  .creds li { padding-left: 1.6rem; position: relative; color: var(--ink-2); }
+  .creds li::before { content: ""; position: absolute; left: 0; top: .62em; width: .7rem; height: .7rem; border-radius: 50%; background: var(--gold); }
+
+  .faq details { border-bottom: 1px solid rgba(29,36,48,.14); padding: 6px 0; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 18px 0; font-family: var(--serif); font-size: 1.2rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--sans); font-size: 1.5rem; line-height: 1; color: var(--coral); transition: transform .25s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 18px; color: var(--ink-2); max-width: 46em; }
+
+  .final { background: var(--ink); color: var(--white); text-align: center; position: relative; overflow: hidden; }
+  .final::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(closest-side, rgba(226,114,91,.45), transparent); pointer-events: none; }
+  .final .wrap { position: relative; max-width: 720px; }
+  .final h2 em { color: var(--gold); }
+  .final p { color: rgba(255,250,245,.82); font-size: 1.15rem; margin: 0 auto 2rem; max-width: 34em; }
+
+  footer { background: #151a23; color: rgba(255,250,245,.65); font-size: .85rem; padding: 40px clamp(22px, 6vw, 96px) calc(96px + env(safe-area-inset-bottom)); }
+  footer .wrap { display: grid; gap: .5rem; }
+  footer strong { color: var(--white); font-weight: 600; }
+
+  .float-wa {
+    position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 30;
+    width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff;
+    box-shadow: 0 10px 28px -8px rgba(0,0,0,.45); opacity: 0; transform: translateY(16px); transition: opacity .3s, transform .3s;
+  }
+  .float-wa.is-on { opacity: 1; transform: none; }
+  .float-wa svg { width: 30px; height: 30px; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* reduced motion: o motor não baixa o vídeo; os textos viram uma sequência estática sobre a capa */
+  .sv.sv-static { height: auto; background: var(--ink) url("media/hero.jpg") center / cover; }
+  .sv.sv-static .sv-sticky { position: relative; height: auto; display: block; padding-top: 120px; }
+  .sv.sv-static .sv-step { opacity: 1; transform: none; margin-bottom: 64px; pointer-events: auto; }
+  .sv.sv-static .sv-bar, .sv.sv-static .scroll-hint { display: none; }
+  .sv.is-failed { background: var(--ink) url("media/hero.jpg") center / cover; }
+
+  @media (max-width: 760px) {
+    .nav .btn { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .portrait { aspect-ratio: 4 / 3; }
+    .sv-sticky { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+    .sv.sv-static { background-image: url("media/hero-m.jpg"); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scroll-hint i { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#topo">Dr. Robinson Palau <small>Saúde da mulher na menopausa</small></a><!-- [EDITAR] nome -->
+  <a class="btn btn-sm btn-ghost js-wa" href="#agendar">Agendar consulta</a>
+</header>
+
+<main id="topo">
+  <!-- Vídeo no scroll: data-length = velocidade (700 = 1×; menor = mais rápido) -->
+  <section class="sv" aria-label="Apresentação"
+           data-src="media/hero.mp4" data-poster="media/hero.jpg"
+           data-src-mobile="media/hero-m.mp4" data-poster-mobile="media/hero-m.jpg"
+           data-length="620" data-reduced="static">
+    <div class="sv-sticky">
+      <div class="sv-step" data-from="-0.01" data-to="0.19">
+        <span class="eyebrow">Atendimento médico na menopausa</span>
+        <h1>Você não precisa atravessar a menopausa <em>em silêncio.</em></h1>
+        <p>Consulta individual, com tempo para ouvir você e um plano de cuidado feito para a sua fase.</p>
+        <span class="scroll-hint"><i></i> Role para continuar</span>
+      </div>
+
+      <div class="sv-step" data-from="0.23" data-to="0.43">
+        <span class="eyebrow">Você se reconhece?</span>
+        <h2>Calores, noites em claro, <em>um corpo que parece outro.</em></h2>
+        <ul class="chips">
+          <li>Ondas de calor</li><li>Suor noturno</li><li>Insônia</li><li>Irritabilidade</li>
+          <li>Cansaço</li><li>Libido baixa</li><li>Ressecamento íntimo</li><li>Ganho de peso</li>
+        </ul>
+        <p>Isso tem nome, tem explicação e tem tratamento. Não é “coisa da idade” para aguentar calada.</p>
+      </div>
+
+      <div class="sv-step" data-from="0.47" data-to="0.65">
+        <span class="eyebrow">Cuidado individual</span>
+        <h2>Cada mulher vive essa fase de um jeito. <em>O tratamento também.</em></h2>
+        <p>Avaliação completa dos sintomas, do histórico e dos exames. Discutimos juntos as opções, com e sem hormônios, e o que faz sentido para você.</p>
+      </div>
+
+      <div class="sv-step" data-from="0.69" data-to="0.82">
+        <span class="eyebrow">O objetivo</span>
+        <h2>Voltar a dormir bem, ter energia e <em>se sentir você de novo.</em></h2>
+        <p>Com acompanhamento próximo, ajustando o plano conforme a sua resposta.</p>
+      </div>
+
+      <div class="sv-step" data-from="0.86" data-to="1.01">
+        <span class="eyebrow">Próximo passo</span>
+        <h2>Agende sua consulta <em>hoje.</em></h2>
+        <p>Atendimento presencial e online. Fale com a equipe pelo WhatsApp e escolha o melhor horário.</p>
+        <div class="cta-row">
+          <a class="btn js-wa" href="#agendar">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.3Z"/></svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="sv-bar" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="block" id="sintomas">
+    <div class="wrap">
+      <span class="eyebrow dark">Perimenopausa e menopausa</span>
+      <h2>Os sintomas começam, muitas vezes, <em>antes da última menstruação.</em></h2>
+      <p class="lead">A perimenopausa pode durar anos e costuma começar a partir dos 40. Se algum destes sinais está atrapalhando a sua vida, vale uma avaliação médica.</p>
+      <ul class="symptoms">
+        <li><b>Ondas de calor e suor noturno</b><span>Calor súbito no rosto e no peito, que acorda você de madrugada.</span></li>
+        <li><b>Sono e humor</b><span>Insônia, ansiedade, irritação e choro fácil sem motivo aparente.</span></li>
+        <li><b>Memória e concentração</b><span>A sensação de “névoa mental”, esquecimentos e dificuldade de foco.</span></li>
+        <li><b>Libido e saúde íntima</b><span>Menos desejo, ressecamento, dor na relação e infecções urinárias de repetição.</span></li>
+        <li><b>Peso e metabolismo</b><span>Gordura que se acumula na barriga, mudanças no colesterol e na glicose.</span></li>
+        <li><b>Ossos, pele e articulações</b><span>Dores nas juntas, pele mais fina e perda de massa óssea, que é silenciosa.</span></li>
+      </ul>
+      <p class="note">Menstruação irregular, sangramento fora de época ou sangramento após a menopausa devem ser sempre avaliados por um médico.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="como-funciona">
+    <div class="wrap">
+      <span class="eyebrow dark">Como funciona</span>
+      <h2>Um cuidado com começo, meio <em>e acompanhamento.</em></h2>
+      <p class="lead">Nada de consulta corrida. Você sai entendendo o que está acontecendo com o seu corpo e quais são as suas opções.</p>
+      <ol class="steps">
+        <li><h3>Consulta completa</h3><p>Conversa detalhada sobre sintomas, histórico pessoal e familiar, hábitos e expectativas, com exame clínico.</p></li>
+        <li><h3>Exames e avaliação de riscos</h3><p>Pedido e análise dos exames necessários para avaliar saúde cardiovascular, óssea, metabólica e mamária.</p></li>
+        <li><h3>Plano individual</h3><p>Opções de tratamento hormonal e não hormonal discutidas com você, junto de orientações de sono, alimentação e atividade física.</p></li>
+        <li><h3>Acompanhamento</h3><p>Retornos para avaliar a resposta e ajustar o plano. Canal para dúvidas entre as consultas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="sobre">
+    <div class="wrap about">
+      <div class="portrait" role="img" aria-label="Espaço reservado para a foto do médico"><span>Troque por uma foto do médico</span></div><!-- [EDITAR] foto -->
+      <div>
+        <span class="eyebrow dark">Quem vai cuidar de você</span>
+        <h2>Dr. Robinson Palau</h2><!-- [EDITAR] nome -->
+        <p class="lead" style="margin-bottom:0">Atendimento dedicado à saúde da mulher na perimenopausa e na menopausa, com escuta atenta e decisões tomadas em conjunto, com base nas evidências científicas atuais.</p>
+        <ul class="creds">
+          <li>CRM-XX 000000 · RQE 00000 [EDITAR]</li>
+          <li>Especialidade: [EDITAR — ex.: Ginecologia e Obstetrícia]</li>
+          <li>Atendimento presencial em [EDITAR — cidade/bairro] e online</li>
+        </ul>
+        <a class="btn js-wa" href="#agendar">Quero agendar minha consulta</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt faq" id="duvidas">
+    <div class="wrap">
+      <span class="eyebrow dark">Dúvidas frequentes</span>
+      <h2>Perguntas que <em>toda mulher faz.</em></h2>
+      <details>
+        <summary>Como sei se estou na menopausa ou na perimenopausa?</summary>
+        <p>A menopausa é confirmada após 12 meses seguidos sem menstruar. Antes disso vem a perimenopausa, com ciclos irregulares e sintomas que podem durar anos. A avaliação clínica, junto com o seu histórico, é o que define a fase e o melhor cuidado.</p>
+      </details>
+      <details>
+        <summary>A terapia hormonal é segura?</summary>
+        <p>Para muitas mulheres, quando bem indicada e acompanhada, a terapia hormonal é uma opção eficaz para os sintomas. Ela não serve para todas: depende da idade, do tempo desde a última menstruação e do histórico de saúde. Essa avaliação individual é feita na consulta.</p>
+      </details>
+      <details>
+        <summary>E se eu não puder ou não quiser usar hormônios?</summary>
+        <p>Existem tratamentos não hormonais para calores, sono, humor e saúde íntima, além de mudanças de estilo de vida que fazem diferença. O plano é construído com você.</p>
+      </details>
+      <details>
+        <summary>Preciso levar exames na primeira consulta?</summary>
+        <p>Se tiver exames recentes (sangue, mamografia, ultrassom, densitometria), leve. Se não tiver, tudo bem: os exames necessários são pedidos na consulta.</p>
+      </details>
+      <details>
+        <summary>A consulta online funciona?</summary>
+        <p>Sim, para conversa, análise de exames e acompanhamento. Quando o exame físico for necessário, a consulta presencial é indicada.</p>
+      </details>
+      <details>
+        <summary>Atende por convênio?</summary>
+        <p>[EDITAR — informe se o atendimento é particular, quais convênios aceita ou se emite recibo para reembolso.]</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block final" id="agendar">
+    <div class="wrap">
+      <span class="eyebrow">Agende sua consulta</span>
+      <h2>Essa fase pode ser vivida <em>com mais leveza.</em></h2>
+      <p>Mande uma mensagem e a equipe responde com os horários disponíveis.</p>
+      <a class="btn js-wa" href="#agendar">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.3Z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Dr. Robinson Palau</strong> · CRM-XX 000000 · RQE 00000 · [EDITAR especialidade]</div><!-- [EDITAR] -->
+    <div>[EDITAR — endereço do consultório] · [EDITAR — telefone]</div>
+    <div>As informações deste site são educativas e não substituem a consulta médica. Os resultados de qualquer tratamento variam de pessoa para pessoa.</div>
+    <div>Vídeo: <a href="https://www.pexels.com/video/woman-walking-on-the-beach-with-sunset-4729764/" target="_blank" rel="noopener">Pexels 4729764</a></div>
+  </div>
+</footer>
+
+<a class="float-wa js-wa" href="#agendar" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.3Z"/></svg>
+</a>
+
+<script src="scroll-video.js"></script>
+<script>
+  // [EDITAR] WhatsApp com DDI + DDD, só números (ex.: 5511999998888). Vazio = os botões levam ao fim da página.
+  var WHATSAPP = '';
+  var MENSAGEM = 'Olá! Vim pelo site e gostaria de agendar uma consulta sobre menopausa.';
+
+  if (WHATSAPP) {
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MENSAGEM);
+    document.querySelectorAll('.js-wa').forEach(function (a) {
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+
+  var nav = document.getElementById('nav');
+  var fab = document.querySelector('.float-wa');
+  var hero = document.querySelector('.sv');
+  function onScroll() {
+    var end = hero.offsetTop + hero.offsetHeight - innerHeight;
+    nav.classList.toggle('is-solid', scrollY > end - 10);
+    fab.classList.toggle('is-on', scrollY > innerHeight * 0.6);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+</script>
+</body>
+</html>
